@@ -30,9 +30,9 @@ export function Logo({
             Software <span className="text-gradient-accent">Saathi</span>
           </span>
           <span
-            className={`text-[10px] font-medium tracking-[0.18em] uppercase mt-0.5 ${subTextColor}`}
+            className={`text-[10px] font-medium tracking-[0.14em] uppercase mt-0.5 ${subTextColor}`}
           >
-            Technology Partner
+            By TechSeva IT Solutions
           </span>
         </div>
       )}

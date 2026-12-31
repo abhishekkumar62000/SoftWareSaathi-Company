@@ -4,13 +4,14 @@ import React from "react";
 import { AshokaChakra } from "./AshokaChakra";
 
 const tickerItems = [
-  { text: "MADE IN INDIA · BUILT FOR THE WORLD", dot: "bg-[#FF9933]" },
-  { text: "500+ CLIENTS SERVED", dot: "bg-white" },
-  { text: "500+ PROJECTS LAUNCHED", dot: "bg-[#22c55e]" },
-  { text: "316 GITHUB REPOSITORIES", dot: "bg-[#FF9933]" },
-  { text: "100+ LIVE CLIENT SYSTEMS", dot: "bg-white" },
-  { text: "AI-POWERED SOFTWARE & AUTOMATION", dot: "bg-[#22c55e]" },
-  { text: "MADHUBANI, BIHAR · GLOBAL DELIVERY", dot: "bg-[#FF9933]" },
+  { text: "TECHSEVA IT SOLUTIONS → SOFTWARE SAATHI", dot: "bg-[#FF9933]" },
+  { text: "MADE IN INDIA · BUILT FOR THE WORLD", dot: "bg-white" },
+  { text: "500+ CLIENTS SERVED", dot: "bg-[#22c55e]" },
+  { text: "500+ PROJECTS LAUNCHED", dot: "bg-[#FF9933]" },
+  { text: "316 GITHUB REPOSITORIES", dot: "bg-white" },
+  { text: "100+ LIVE CLIENT SYSTEMS", dot: "bg-[#22c55e]" },
+  { text: "AI-POWERED SOFTWARE & AUTOMATION", dot: "bg-[#FF9933]" },
+  { text: "MADHUBANI, BIHAR · GLOBAL DELIVERY", dot: "bg-white" },
 ];
 
 export function TirangaTicker() {

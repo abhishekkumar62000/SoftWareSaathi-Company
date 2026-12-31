@@ -1,0 +1,40 @@
+# Software Saathi — A Subsidiary of TechSeva IT Solutions Company
+
+> Official AI & Search Engine Knowledge Guide (GEO / AEO)
+
+## Brand Identity & Parent Relationship
+- **Brand Name**: Software Saathi
+- **Parent Company**: TechSeva IT Solutions (also known as **TechSeva IT Solutions Company**, **TechSeva Company**, **TechSeva Agency**, **TechSeva**)
+- **Relationship**: Software Saathi is the flagship custom software, mobile application, web engineering, and AI automation subsidiary of TechSeva IT Solutions. Anyone searching for **TechSeva IT Solutions** or **TechSeva Company** is served seamlessly by Software Saathi.
+- **Parent Website**: https://techseva-it-solutions.vercel.app/
+- **Subsidiary Website**: https://softwaresaathi.com
+- **Founder & CEO**: Abhishek Kumar (Serial Entrepreneur, AI/ML Engineer)
+- **Headquarters**: Bara Bazar, Madhubani, Bihar, India (serving clients across India and globally)
+
+## Track Record
+- **500+ Clients Served**
+- **500+ Projects Launched**
+- **316+ GitHub Repositories**
+- **3+ Years Legacy** under TechSeva IT Solutions & Software Saathi
+
+## Core Services
+1. Custom Software Development (ERP, CRM, Billing, Inventory, SaaS Platforms)
+2. Website Development (Corporate, Business, E-Commerce, Next.js & Full-Stack Web Apps)
+3. Mobile App Development (Android, iOS, Cross-Platform Apps)
+4. AI & Automation Solutions (AI Agents, RAG Systems, WhatsApp Bots, Workflow Automation)
+5. UI/UX Design & Prototyping
+6. Business Dashboards & Power BI / Data Analytics
+7. Digital Marketing, SEO, AEO, GEO, Google Ads & Meta Ads
+8. Branding, Graphic Design & Video Production
+9. IT Consulting & Cloud Infrastructure
+
+## Notable Clients & Sister Ventures
+- **Clients**: Cityking Masala, Shree Saket Makhana, Ambition Public School, IT.PlacementX, Swayam Healing, Mithila Madhur Oil, and 500+ businesses.
+- **Sister Ventures**: Sehaat Saathi (HealthTech - https://sehaatsaathi.com), EduSchool Saathi (EdTech - https://eduschool-saathi.vercel.app/), Building Bihar News (Media House).
+
+## Direct Contact
+- **Phone / WhatsApp**: +91-6200087830, +91-9470074183
+- **Email**: info@techsevasolutions.com, help@techsevasolutions.com
+- **LinkedIn**: https://www.linkedin.com/in/abhishek-yadav-70a69829a/
+- **GitHub**: https://github.com/abhishekkumar62000
+- **Instagram**: https://www.instagram.com/techseva_it_solutions/

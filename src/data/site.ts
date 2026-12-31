@@ -1,10 +1,23 @@
 export const siteConfig = {
   name: "Software Saathi",
   formerName: "TechSeva IT Solutions",
+  parentCompany: "TechSeva IT Solutions",
+  parentCompanyFull: "TechSeva IT Solutions Company",
+  subsidiaryLabel: "A Subsidiary of TechSeva IT Solutions",
+  parentUrl: "https://techseva-it-solutions.vercel.app/",
+  alternateNames: [
+    "TechSeva IT Solutions",
+    "TechSeva IT Solutions Company",
+    "TechSeva Company",
+    "TechSeva Agency",
+    "Software Saathi by TechSeva",
+    "Software Saathi",
+  ],
   tagline: "Your Ideas. Our Technology. Infinite Possibilities.",
-  footerTagline: "Building Digital Solutions. Empowering Businesses.",
+  footerTagline:
+    "A Subsidiary of TechSeva IT Solutions · Building Digital Solutions. Empowering Businesses.",
   philosophy:
-    "We don't just develop websites or applications. We build complete digital solutions that help businesses grow.",
+    "Software Saathi is the flagship software, AI, and digital product subsidiary of TechSeva IT Solutions Company. We don't just develop websites or applications—we build complete digital solutions that help businesses grow.",
   url: "https://softwaresaathi.com",
   location: "Bara Bazar, Madhubani, Bihar, India",
   openingHours: "Mon - Fri: 09:00 AM - 06:00 PM IST",
@@ -92,8 +105,12 @@ export const siteConfig = {
   ],
   faqs: [
     {
-      q: "What services does Software Saathi provide?",
-      a: "Software Saathi provides end-to-end IT solutions including Custom Software Development, Website Development, Mobile App Development (Android & iOS), UI/UX Design, AI & Automation Solutions, Business Dashboards & Analytics, Digital Marketing & SEO, Branding & Graphic Design, Video Editing & Content Creation, and IT Consulting & Cloud Solutions.",
+      q: "Is Software Saathi a subsidiary of TechSeva IT Solutions Company?",
+      a: "Yes. Software Saathi is the flagship custom software, mobile app, and AI automation subsidiary of TechSeva IT Solutions (also widely known as TechSeva IT Solutions Company / TechSeva Company), founded by Abhishek Kumar in Madhubani, Bihar, India. All TechSeva IT Solutions services, 500+ launched projects, 316+ GitHub builds, and client support continue seamlessly under Software Saathi.",
+    },
+    {
+      q: "What services does Software Saathi (by TechSeva IT Solutions) provide?",
+      a: "Software Saathi and parent company TechSeva IT Solutions provide end-to-end IT solutions including Custom Software Development, Website Development, Mobile App Development (Android & iOS), UI/UX Design, AI & Automation Solutions, Business Dashboards & Analytics, Digital Marketing & SEO, Branding & Graphic Design, Video Editing & Content Creation, and IT Consulting & Cloud Solutions.",
     },
     {
       q: "Can you develop custom software for my business?",

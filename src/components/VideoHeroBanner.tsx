@@ -70,13 +70,13 @@ export function VideoHeroBanner() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center lg:min-h-[calc(100vh-120px)] lg:max-h-[820px]">
           {/* LEFT — Bold Tricolor Editorial Panel */}
           <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-100">
+            <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.05] backdrop-blur-md px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-zinc-100">
               <span className="flex items-center gap-1">
                 <span className="h-2 w-2 rounded-full bg-[#FF9933]" />
                 <span className="h-2 w-2 rounded-full bg-white" />
                 <span className="h-2 w-2 rounded-full bg-[#22c55e]" />
               </span>
-              <span>Made in India · Built for the World</span>
+              <span>A Subsidiary of TechSeva IT Solutions · Made in India</span>
             </div>
 
             <h1 className="font-display text-4xl sm:text-5xl lg:text-[4.25rem] font-bold tracking-[-0.04em] leading-[1.03] text-white">

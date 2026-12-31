@@ -184,7 +184,16 @@ export function Footer() {
 
         <div className="mt-12 border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
           <p>
-            © {currentYear} {siteConfig.name}. All Rights Reserved.
+            © {currentYear} {siteConfig.name} — A Subsidiary of{" "}
+            <a
+              href={siteConfig.parentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-zinc-300 hover:text-white underline underline-offset-2"
+            >
+              {siteConfig.parentCompanyFull}
+            </a>
+            . All Rights Reserved.
           </p>
           <div className="flex items-center gap-6">
             <Link href="/privacy-policy" className="hover:text-zinc-300 transition">
@@ -216,7 +225,7 @@ export function Footer() {
           <div className="relative z-10 inline-flex items-center gap-3 text-[10px] sm:text-xs font-mono uppercase tracking-[0.26em] text-zinc-400 mb-3">
             <span className="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#FF9933]" />
             <AshokaChakra className="h-4 w-4 text-blue-400" />
-            <span>Made in India · Built for the World</span>
+            <span>TechSeva IT Solutions · Software Saathi · Made in India</span>
             <span className="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#22c55e]" />
           </div>
 

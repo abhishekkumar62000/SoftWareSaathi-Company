@@ -10,13 +10,27 @@ import { ScrollProgress } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Software Saathi | Custom Software, Web, Mobile & AI Solutions",
-    template: "%s | Software Saathi",
+    default:
+      "Software Saathi by TechSeva IT Solutions | Custom Software, Web, Mobile & AI Company",
+    template: "%s | Software Saathi (TechSeva IT Solutions)",
   },
   description:
-    "Software Saathi is a premier software development company in India building custom software, web applications, mobile apps, AI automation, and digital growth solutions.",
+    "Software Saathi is a subsidiary of TechSeva IT Solutions Company (TechSeva). Founded by Abhishek Kumar in Madhubani, Bihar, India — delivering custom software, mobile apps, websites, ERP/CRM, and AI automation with 500+ projects launched.",
   keywords: [
+    "TechSeva IT Solutions",
+    "TechSeva IT Solutions Company",
+    "TechSeva Company",
+    "TechSeva Agency",
+    "TechSeva Madhubani",
+    "TechSeva Bihar",
+    "TechSeva Software",
+    "Software Saathi",
+    "Software Saathi by TechSeva",
+    "Software Saathi TechSeva IT Solutions",
+    "Abhishek Kumar TechSeva",
+    "Abhishek Kumar Software Saathi",
     "Software Development Company in India",
     "Custom Software Development Company",
     "Website Development Company",
@@ -28,13 +42,39 @@ export const metadata: Metadata = {
     "Website Development in Madhubani",
     "App Development in Bihar",
   ],
+  authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.portfolioUrl }],
+  creator: siteConfig.parentCompanyFull,
+  publisher: siteConfig.name,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
-    title: "Software Saathi | Your Ideas. Our Technology. Infinite Possibilities.",
+    title:
+      "Software Saathi by TechSeva IT Solutions | Your Ideas. Our Technology. Infinite Possibilities.",
     description:
-      "Complete custom software, mobile app, web development, and AI automation solutions for startups and enterprises.",
+      "Software Saathi — A Subsidiary of TechSeva IT Solutions Company. 500+ clients served, 500+ projects launched, custom software, mobile apps & AI automation.",
+    url: siteConfig.url,
     type: "website",
     locale: "en_IN",
-    siteName: "Software Saathi",
+    siteName: "Software Saathi (by TechSeva IT Solutions)",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Software Saathi by TechSeva IT Solutions",
+    description:
+      "Subsidiary of TechSeva IT Solutions Company. Custom software, mobile apps, web platforms & AI automation.",
+    creator: "@AbhiYadav4723",
   },
 };
 
@@ -45,25 +85,110 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: siteConfig.name,
-    url: siteConfig.url,
-    founder: {
-      "@type": "Person",
-      name: siteConfig.founder.name,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Bara Bazar",
-      addressLocality: "Madhubani",
-      addressRegion: "Bihar",
-      addressCountry: "IN",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: siteConfig.phones[0],
-      contactType: "customer service",
-    },
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteConfig.url}/#techseva`,
+        name: siteConfig.parentCompany,
+        alternateName: [
+          "TechSeva IT Solutions Company",
+          "TechSeva Company",
+          "TechSeva IT Solutions Agency",
+          "TechSeva",
+        ],
+        url: siteConfig.parentUrl,
+        founder: {
+          "@type": "Person",
+          name: siteConfig.founder.name,
+          url: siteConfig.founder.portfolioUrl,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Bara Bazar",
+          addressLocality: "Madhubani",
+          addressRegion: "Bihar",
+          addressCountry: "IN",
+        },
+        sameAs: [
+          siteConfig.socials.linkedin,
+          siteConfig.socials.github,
+          siteConfig.socials.instagram,
+          siteConfig.socials.twitter,
+          siteConfig.parentUrl,
+        ],
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${siteConfig.url}/#software-saathi`,
+        name: siteConfig.name,
+        alternateName: siteConfig.alternateNames,
+        description: siteConfig.philosophy,
+        url: siteConfig.url,
+        logo: `${siteConfig.url}/images/logo.webp`,
+        parentOrganization: {
+          "@id": `${siteConfig.url}/#techseva`,
+        },
+        founder: {
+          "@type": "Person",
+          name: siteConfig.founder.name,
+          url: siteConfig.founder.portfolioUrl,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Bara Bazar",
+          addressLocality: "Madhubani",
+          addressRegion: "Bihar",
+          addressCountry: "IN",
+        },
+        areaServed: ["Madhubani", "Bihar", "India", "Global"],
+        knowsAbout: [
+          "Custom Software Development",
+          "AI Automation & Chatbots",
+          "Website Development",
+          "Mobile App Development (Android & iOS)",
+          "ERP & CRM Software",
+          "Digital Marketing & SEO",
+        ],
+        sameAs: [
+          siteConfig.socials.linkedin,
+          siteConfig.socials.github,
+          siteConfig.socials.instagram,
+          siteConfig.socials.twitter,
+          siteConfig.parentUrl,
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: siteConfig.phones[0],
+          email: siteConfig.emails[0],
+          contactType: "customer service",
+          availableLanguage: ["English", "Hindi"],
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteConfig.url}/#website`,
+        url: siteConfig.url,
+        name: "Software Saathi by TechSeva IT Solutions",
+        publisher: {
+          "@id": `${siteConfig.url}/#software-saathi`,
+        },
+        about: {
+          "@id": `${siteConfig.url}/#techseva`,
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${siteConfig.url}/#faq`,
+        mainEntity: siteConfig.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.a,
+          },
+        })),
+      },
+    ],
   };
 
   return (
