@@ -9,22 +9,18 @@ export function AmbientBackground() {
     <div
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#040712]"
+      style={{
+        backgroundImage: [
+          "radial-gradient(620px circle at 10% 8%, rgba(255, 153, 51, 0.14), transparent 70%)",
+          "radial-gradient(680px circle at 50% 30%, rgba(29, 78, 216, 0.12), transparent 70%)",
+          "radial-gradient(620px circle at 92% 48%, rgba(19, 136, 8, 0.16), transparent 70%)",
+          "radial-gradient(500px circle at 25% 95%, rgba(255, 153, 51, 0.08), transparent 70%)",
+          "radial-gradient(500px circle at 80% 95%, rgba(34, 197, 94, 0.10), transparent 70%)",
+        ].join(", "),
+      }}
     >
-      {/* Top Saffron Aurora Glow */}
-      <div className="absolute -top-44 -left-24 h-[540px] w-[780px] rounded-full bg-[#FF9933]/18 blur-[140px]" />
-
-      {/* Center Ashoka Chakra Royal Navy-Blue Ambient Glow */}
-      <div className="absolute top-[20%] left-1/2 -translate-x-1/2 h-[520px] w-[860px] rounded-full bg-[#1D4ED8]/14 blur-[150px]" />
-
-      {/* Right / Bottom India Green Aurora Glow */}
-      <div className="absolute top-[36%] -right-28 h-[560px] w-[740px] rounded-full bg-[#138808]/20 blur-[145px]" />
-
-      {/* Secondary Bottom Tricolor Balance Wash */}
-      <div className="absolute bottom-[-160px] left-[20%] h-[420px] w-[540px] rounded-full bg-[#FF9933]/10 blur-[140px]" />
-      <div className="absolute bottom-[-160px] right-[16%] h-[420px] w-[540px] rounded-full bg-[#22C55E]/12 blur-[140px]" />
-
       {/* Subtle Rotating 24-Spoke Ashoka Chakra Watermark */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[680px] w-[680px] sm:h-[820px] sm:w-[820px] opacity-[0.045]">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[520px] w-[520px] sm:h-[760px] sm:w-[760px] opacity-[0.045] will-change-transform">
         <svg
           viewBox="0 0 200 200"
           className="h-full w-full text-blue-400 animate-[spin_90s_linear_infinite]"
@@ -52,9 +48,6 @@ export function AmbientBackground() {
 
       {/* Architectural grid */}
       <div className="absolute inset-0 bg-grid-pattern mask-radial-fade opacity-70" />
-
-      {/* Tactile grain */}
-      <div className="absolute inset-0 bg-noise" />
     </div>
   );
 }

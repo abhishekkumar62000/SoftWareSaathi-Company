@@ -27,6 +27,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      { url: "/images/logo.webp", type: "image/webp" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/images/logo.webp", type: "image/webp" }],
+    shortcut: ["/images/logo.webp"],
+  },
   robots: {
     index: true,
     follow: true,

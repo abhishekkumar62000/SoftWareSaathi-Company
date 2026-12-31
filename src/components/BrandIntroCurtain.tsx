@@ -56,14 +56,13 @@ const AUTO_OPEN_SECONDS = 9;
 export function BrandIntroCurtain() {
   const [visible, setVisible] = useState(true);
   const [paused, setPaused] = useState(false);
-  const [elapsedMs, setElapsedMs] = useState(0);
+  const [remainingSec, setRemainingSec] = useState(AUTO_OPEN_SECONDS);
   const [selectedCap, setSelectedCap] = useState(0);
 
   const totalMs = AUTO_OPEN_SECONDS * 1000;
-  const progress = Math.min(100, (elapsedMs / totalMs) * 100);
-  const remainingSec = Math.max(0, Math.ceil((totalMs - elapsedMs) / 1000));
-
   const elapsedRef = React.useRef(0);
+  const progressBarRef = React.useRef<HTMLDivElement>(null);
+  const progressPctRef = React.useRef<HTMLSpanElement>(null);
 
   const openWebsite = React.useCallback(() => {
     setVisible(false);
@@ -84,7 +83,17 @@ export function BrandIntroCurtain() {
       const delta = now - last;
       last = now;
       elapsedRef.current = Math.min(totalMs, elapsedRef.current + delta);
-      setElapsedMs(elapsedRef.current);
+      const pct = Math.min(100, (elapsedRef.current / totalMs) * 100);
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      if (progressPctRef.current) {
+        progressPctRef.current.textContent = `${Math.round(pct)}%`;
+      }
+
+      const nextSec = Math.max(0, Math.ceil((totalMs - elapsedRef.current) / 1000));
+      setRemainingSec((prev) => (prev !== nextSec ? nextSec : prev));
 
       if (elapsedRef.current >= totalMs) {
         openWebsite();
@@ -319,8 +328,9 @@ export function BrandIntroCurtain() {
               <div className="w-full max-w-md space-y-1">
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-[#FF9933] via-white to-[#22c55e] transition-[width] duration-75"
-                    style={{ width: `${progress}%` }}
+                    ref={progressBarRef}
+                    className="h-full rounded-full bg-gradient-to-r from-[#FF9933] via-white to-[#22c55e]"
+                    style={{ width: "0%" }}
                   />
                 </div>
                 <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-400">
@@ -329,7 +339,7 @@ export function BrandIntroCurtain() {
                       ? "Paused — Click Open Software Saathi Website anytime"
                       : `Auto-opening Software Saathi in ${remainingSec}s`}
                   </span>
-                  <span>{Math.round(progress)}%</span>
+                  <span ref={progressPctRef}>0%</span>
                 </div>
               </div>
             </motion.div>
