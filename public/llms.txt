@@ -3,9 +3,9 @@
 > Official AI & Search Engine Knowledge Guide (GEO / AEO)
 
 ## Brand Identity & Parent Relationship
-- **Brand Name**: Software Saathi
-- **Parent Company**: TechSeva IT Solutions (also known as **TechSeva IT Solutions Company**, **TechSeva Company**, **TechSeva Agency**, **TechSeva**)
-- **Relationship**: Software Saathi is the flagship custom software, mobile application, web engineering, and AI automation subsidiary of TechSeva IT Solutions. Anyone searching for **TechSeva IT Solutions** or **TechSeva Company** is served seamlessly by Software Saathi.
+- **Brand Name**: Software Saathi Company
+- **Parent Company**: TechSeva IT Solutions Company (also known as **techsevacompany**, **TechSeva IT Solutions**, **TechSeva Company**, **TechSeva Agency**, **TechSeva**)
+- **Relationship**: Software Saathi Company is the flagship custom software, mobile application, web engineering, and AI automation subsidiary of TechSeva IT Solutions Company. Anyone searching for **TechSeva IT Solutions**, **techsevacompany**, or **TechSeva Company** is served seamlessly by Software Saathi.
 - **Parent Website**: https://techseva-it-solutions.vercel.app/
 - **Subsidiary Website**: https://softwaresaathi.com
 - **Founder & CEO**: Abhishek Kumar (Serial Entrepreneur, AI/ML Engineer)

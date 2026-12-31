@@ -7,7 +7,9 @@ import { QuickCommandDock } from "@/components/QuickCommandDock";
 import { TricolorFireworks } from "@/components/TricolorFireworks";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { ScrollProgress } from "@/components/MotionPrimitives";
+import { BrandIntroCurtain } from "@/components/BrandIntroCurtain";
 import { siteConfig } from "@/data/site";
+import { seoGigsKeywords, aeoGeoAnswers } from "@/data/seoGigs";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -18,30 +20,7 @@ export const metadata: Metadata = {
   },
   description:
     "Software Saathi is a subsidiary of TechSeva IT Solutions Company (TechSeva). Founded by Abhishek Kumar in Madhubani, Bihar, India — delivering custom software, mobile apps, websites, ERP/CRM, and AI automation with 500+ projects launched.",
-  keywords: [
-    "TechSeva IT Solutions",
-    "TechSeva IT Solutions Company",
-    "TechSeva Company",
-    "TechSeva Agency",
-    "TechSeva Madhubani",
-    "TechSeva Bihar",
-    "TechSeva Software",
-    "Software Saathi",
-    "Software Saathi by TechSeva",
-    "Software Saathi TechSeva IT Solutions",
-    "Abhishek Kumar TechSeva",
-    "Abhishek Kumar Software Saathi",
-    "Software Development Company in India",
-    "Custom Software Development Company",
-    "Website Development Company",
-    "Mobile App Development Company",
-    "IT Solutions Company",
-    "AI Automation Services",
-    "Custom Business Software",
-    "Software Development Company in Bihar",
-    "Website Development in Madhubani",
-    "App Development in Bihar",
-  ],
+  keywords: seoGigsKeywords,
   authors: [{ name: siteConfig.founder.name, url: siteConfig.founder.portfolioUrl }],
   creator: siteConfig.parentCompanyFull,
   publisher: siteConfig.name,
@@ -163,6 +142,26 @@ export default function RootLayout({
           contactType: "customer service",
           availableLanguage: ["English", "Hindi"],
         },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "TechSeva IT Solutions & Software Saathi 500+ IT & AI Gigs",
+          itemListElement: [
+            "Custom Software & ERP/CRM Development",
+            "AI Agents, Chatbots & Workflow Automation",
+            "Next.js Website & E-Commerce Development",
+            "Android & iOS Mobile App Development",
+            "Power BI & Business Analytics Dashboards",
+            "UI/UX Design, Branding & Video Production",
+            "SEO, AEO, GEO & Digital Marketing",
+            "Cloud Infrastructure & IT Consulting",
+          ].map((serviceName) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: serviceName,
+            },
+          })),
+        },
       },
       {
         "@type": "WebSite",
@@ -175,11 +174,15 @@ export default function RootLayout({
         about: {
           "@id": `${siteConfig.url}/#techseva`,
         },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "h2", "main p"],
+        },
       },
       {
         "@type": "FAQPage",
         "@id": `${siteConfig.url}/#faq`,
-        mainEntity: siteConfig.faqs.map((faq) => ({
+        mainEntity: [...aeoGeoAnswers, ...siteConfig.faqs].map((faq) => ({
           "@type": "Question",
           name: faq.q,
           acceptedAnswer: {
@@ -211,6 +214,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AmbientBackground />
+        <BrandIntroCurtain />
         <TricolorFireworks />
         <ScrollProgress />
         <Navbar />

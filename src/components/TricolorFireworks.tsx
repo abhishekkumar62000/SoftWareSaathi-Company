@@ -295,11 +295,20 @@ export function TricolorFireworks() {
   }, [clearScheduled, spawnRocket]);
 
   useEffect(() => {
-    const startTimer = window.setTimeout(() => {
+    const onStartCelebration = () => {
       triggerShow();
-    }, 200);
+    };
+
+    window.addEventListener(
+      "software-saathi:start-celebration",
+      onStartCelebration
+    );
+
     return () => {
-      window.clearTimeout(startTimer);
+      window.removeEventListener(
+        "software-saathi:start-celebration",
+        onStartCelebration
+      );
       clearScheduled();
     };
   }, [clearScheduled, triggerShow]);

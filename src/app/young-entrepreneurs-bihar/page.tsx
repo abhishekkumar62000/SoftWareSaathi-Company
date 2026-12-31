@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { CouponBadge } from "@/components/CouponBadge";
+import { YoungEntrepreneursBiharSection } from "@/components/YoungEntrepreneursBiharSection";
 import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -340,6 +341,8 @@ export default function YoungEntrepreneursBiharPage() {
           </div>
         </div>
       </section>
+
+      <YoungEntrepreneursBiharSection showFullPageLink={false} />
     </div>
   );
 }

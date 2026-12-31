@@ -23,6 +23,7 @@ import {
 import { siteConfig } from "@/data/site";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Reveal, SpotlightCard } from "@/components/MotionPrimitives";
+import { YoungEntrepreneursBiharSection } from "@/components/YoungEntrepreneursBiharSection";
 
 export const metadata: Metadata = {
   title:
@@ -560,6 +561,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* YOUNG ENTREPRENEURS MOVEMENT — BIHAR */}
+      <YoungEntrepreneursBiharSection />
 
       {/* AEO / GEO DIRECT-ANSWER FAQ STRIP */}
       <section className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8 space-y-10">
