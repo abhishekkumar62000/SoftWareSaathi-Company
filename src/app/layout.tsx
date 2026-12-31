@@ -3,6 +3,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { QuickCommandDock } from "@/components/QuickCommandDock";
+import { TricolorFireworks } from "@/components/TricolorFireworks";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import { ScrollProgress } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/data/site";
@@ -84,10 +86,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <AmbientBackground />
+        <TricolorFireworks />
         <ScrollProgress />
         <Navbar />
         <main className="flex-1 relative z-10">{children}</main>
         <Footer />
+        <QuickCommandDock />
         <WhatsAppButton />
       </body>
     </html>

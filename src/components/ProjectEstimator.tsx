@@ -115,10 +115,15 @@ export function ProjectEstimator() {
   );
 
   return (
-    <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-blue-500/25 relative overflow-hidden">
+    <div className="glass-panel rounded-3xl p-6 sm:p-10 border border-[#FF9933]/30 relative overflow-hidden">
+      <div className="tricolor-bar-soft absolute top-0 inset-x-0" aria-hidden="true" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-violet-600/20 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#FF9933]/15 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 h-72 w-72 rounded-full bg-[#138808]/18 blur-3xl"
       />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -153,8 +158,8 @@ export function ProjectEstimator() {
                     onClick={() => setType(pt)}
                     className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium transition border ${
                       active
-                        ? "bg-gradient-to-r from-blue-600/30 to-violet-600/30 border-blue-400/70 text-white shadow-lg shadow-blue-950/40"
-                        : "bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                        ? "bg-gradient-to-r from-[#FF9933]/22 via-white/[0.08] to-[#138808]/22 border-[#FF9933]/65 text-white shadow-lg"
+                        : "bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
                     }`}
                   >
                     {pt}
@@ -179,8 +184,8 @@ export function ProjectEstimator() {
                     onClick={() => setScale(sc)}
                     className={`rounded-xl px-4 py-3 text-left text-xs sm:text-sm font-medium transition border ${
                       active
-                        ? "bg-blue-600/20 border-cyan-400/60 text-white"
-                        : "bg-slate-900/60 border-slate-800 text-slate-400 hover:text-white hover:border-slate-700"
+                        ? "bg-[#138808]/20 border-[#22c55e]/60 text-white"
+                        : "bg-white/[0.03] border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
                     }`}
                   >
                     {sc}

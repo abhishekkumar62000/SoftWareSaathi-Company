@@ -63,18 +63,18 @@ export function HeroSection() {
       onMouseLeave={handleMouseLeave}
       className="relative overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 scroll-mt-16"
     >
-      {/* Dramatic Layered Spotlights */}
+      {/* Dramatic Layered Tricolor Spotlights */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-[-10%] h-[560px] w-[680px] rounded-full bg-indigo-600/20 blur-[130px]"
+        className="pointer-events-none absolute -top-40 left-[-10%] h-[560px] w-[680px] rounded-full bg-[#FF9933]/16 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-10 right-[-8%] h-[520px] w-[640px] rounded-full bg-violet-600/20 blur-[130px]"
+        className="pointer-events-none absolute top-10 right-[-8%] h-[520px] w-[640px] rounded-full bg-[#138808]/18 blur-[130px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[220px] w-[900px] rounded-full bg-cyan-500/10 blur-[110px]"
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-[220px] w-[900px] rounded-full bg-[#1D4ED8]/14 blur-[110px]"
       />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10">
@@ -141,7 +141,7 @@ export function HeroSection() {
             <div className="pt-5 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-white/10 max-w-lg">
               <div>
                 <div className="font-display text-2xl font-bold text-white leading-none">
-                  500<span className="text-indigo-400">+</span>
+                  500<span className="text-[#FF9933]">+</span>
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-zinc-500 mt-1">
                   Clients
@@ -150,7 +150,7 @@ export function HeroSection() {
               <div className="h-7 w-px bg-white/10 hidden sm:block" />
               <div>
                 <div className="font-display text-2xl font-bold text-white leading-none">
-                  500<span className="text-cyan-400">+</span>
+                  500<span className="text-white">+</span>
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-zinc-500 mt-1">
                   Launched
@@ -168,7 +168,7 @@ export function HeroSection() {
               <div className="h-7 w-px bg-white/10 hidden sm:block" />
               <div>
                 <div className="font-display text-2xl font-bold text-white leading-none">
-                  3<span className="text-violet-400">+</span>
+                  3<span className="text-[#22c55e]">+</span>
                 </div>
                 <div className="text-[11px] uppercase tracking-wider text-zinc-500 mt-1">
                   Years Legacy
@@ -198,14 +198,14 @@ export function HeroSection() {
               className="relative w-full max-w-[520px] py-6"
             >
               {/* Floating Top-Right AI Agent Badge */}
-              <div className="hidden sm:flex items-center gap-2.5 rounded-2xl border border-violet-400/35 bg-[#0c0e1a]/95 backdrop-blur-xl px-4 py-2.5 shadow-[0_20px_50px_-12px_rgba(139,92,246,0.5)] absolute -top-2 -right-3 z-30">
-                <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center text-white">
+              <div className="hidden sm:flex items-center gap-2.5 rounded-2xl border border-[#FF9933]/40 bg-[#0c0e18]/95 backdrop-blur-xl px-4 py-2.5 shadow-[0_20px_50px_-12px_rgba(255,153,51,0.35)] absolute -top-2 -right-3 z-30">
+                <div className="h-8 w-8 rounded-xl bg-gradient-to-br from-[#FF9933] to-amber-500 flex items-center justify-center text-[#050712]">
                   <Bot className="h-4 w-4" />
                 </div>
                 <div className="leading-tight">
                   <div className="text-[11px] font-semibold text-white flex items-center gap-1.5">
                     AI Agents Online
-                    <Sparkles className="h-3 w-3 text-violet-300" />
+                    <Sparkles className="h-3 w-3 text-[#FF9933]" />
                   </div>
                   <div className="text-[10px] text-zinc-400">
                     24/7 Smart Automation
@@ -214,10 +214,11 @@ export function HeroSection() {
               </div>
 
               {/* Central Glass Command Card */}
-              <div className="glass-panel relative z-20 rounded-3xl border border-white/15 bg-[#090b14]/92 p-5 sm:p-6 shadow-[0_40px_100px_-24px_rgba(99,102,241,0.45)] overflow-hidden">
+              <div className="glass-panel relative z-20 rounded-3xl border border-white/15 bg-[#090b14]/92 p-5 sm:p-6 shadow-[0_40px_100px_-24px_rgba(29,78,216,0.35)] overflow-hidden">
+                <div className="tricolor-bar-soft absolute top-0 inset-x-0" aria-hidden="true" />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-indigo-500/18 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#FF9933]/12 to-transparent"
                 />
 
                 {/* Chrome Bar */}
@@ -275,7 +276,7 @@ export function HeroSection() {
                       <div
                         key={i}
                         style={{ height: `${h}%` }}
-                        className="flex-1 rounded-t-sm bg-gradient-to-t from-indigo-600/70 via-violet-500/80 to-cyan-300/95"
+                        className="flex-1 rounded-t-sm bg-gradient-to-t from-[#138808]/90 via-white/85 to-[#FF9933]/95"
                       />
                     ))}
                   </div>
@@ -283,22 +284,22 @@ export function HeroSection() {
               </div>
 
               {/* Floating Bottom-Left Platform Card */}
-              <div className="hidden sm:flex items-center gap-3 rounded-2xl border border-cyan-400/30 bg-[#081220]/95 backdrop-blur-xl px-4 py-3 shadow-[0_20px_50px_-12px_rgba(34,211,238,0.4)] absolute -bottom-3 -left-5 z-30">
+              <div className="hidden sm:flex items-center gap-3 rounded-2xl border border-[#22c55e]/35 bg-[#07140d]/95 backdrop-blur-xl px-4 py-3 shadow-[0_20px_50px_-12px_rgba(34,197,94,0.35)] absolute -bottom-3 -left-5 z-30">
                 <div className="flex -space-x-2">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/20 border border-blue-400/30 text-blue-300">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FF9933]/20 border border-[#FF9933]/35 text-[#FF9933]">
                     <Code2 className="h-3.5 w-3.5" />
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-cyan-300">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15 border border-white/25 text-white">
                     <Smartphone className="h-3.5 w-3.5" />
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/20 border border-violet-400/30 text-violet-300">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#22c55e]/20 border border-[#22c55e]/35 text-[#22c55e]">
                     <Cpu className="h-3.5 w-3.5" />
                   </span>
                 </div>
                 <div className="leading-tight">
                   <div className="text-[11px] font-semibold text-white flex items-center gap-1">
                     Web • App • AI
-                    <Layers className="h-3 w-3 text-cyan-300" />
+                    <Layers className="h-3 w-3 text-[#22c55e]" />
                   </div>
                   <div className="text-[10px] text-zinc-400">
                     One Unified Partner

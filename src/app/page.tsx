@@ -6,7 +6,6 @@ import {
   ExternalLink,
   Code2,
   Globe,
-  Quote,
   Phone,
   Mail,
   MapPin,
@@ -20,11 +19,13 @@ import { ContactForm } from "@/components/ContactForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { TechMarquee } from "@/components/TechMarquee";
 import { ProjectEstimator } from "@/components/ProjectEstimator";
-import { ProjectVisualCard } from "@/components/ProjectVisualCard";
 import { PhilosophyAndProducts } from "@/components/PhilosophyAndProducts";
+import { TirangaTicker, TirangaSilkWave } from "@/components/TirangaDecor";
+import { BharatTechBanner } from "@/components/BharatTechBanner";
+import { SaathiAIPreview } from "@/components/SaathiAIPreview";
+import { ClientRatingsFlow } from "@/components/ClientRatingsFlow";
 import { Reveal, SpotlightCard } from "@/components/MotionPrimitives";
 import { siteConfig } from "@/data/site";
-import { portfolioProjects } from "@/data/portfolio";
 import { blogPosts } from "@/data/blog";
 
 const processSteps = [
@@ -38,7 +39,6 @@ const processSteps = [
 ];
 
 export default function HomePage() {
-  const featuredProjects = portfolioProjects.slice(0, 4);
   const recentPosts = blogPosts.slice(0, 3);
 
   return (
@@ -46,23 +46,42 @@ export default function HomePage() {
       {/* 1ST SCREEN — CINEMATIC VIDEO HERO (video02 + toggle to video01) */}
       <VideoHeroBanner />
 
+      {/* TRICOLOR PRIDE TICKER */}
+      <TirangaTicker />
+
       {/* 2ND SECTION — KINETIC EDITORIAL HERO & 3D ECOSYSTEM */}
       <HeroSection />
+
+      {/* SILK TRICOLOR WAVE */}
+      <TirangaSilkWave />
+
+      {/* INTERACTIVE AI SOLUTION ARCHITECT */}
+      <SaathiAIPreview />
 
       {/* ARCHITECTURAL HAIRLINE STATS STRIP */}
       <section className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 pb-16 pt-2">
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/10 border-y border-white/10">
-          {siteConfig.stats.map((stat) => (
-            <div key={stat.label} className="py-10 px-6 text-center">
-              <div className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white tabular-nums">
-                {stat.value}
-                <span className="text-indigo-400">{stat.suffix}</span>
+          {siteConfig.stats.map((stat, i) => {
+            const accent =
+              i === 0
+                ? "text-[#FF9933]"
+                : i === 1
+                ? "text-white"
+                : i === 2
+                ? "text-blue-400"
+                : "text-[#22c55e]";
+            return (
+              <div key={stat.label} className="py-10 px-6 text-center">
+                <div className="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-white tabular-nums">
+                  {stat.value}
+                  <span className={accent}>{stat.suffix}</span>
+                </div>
+                <div className="mt-2 text-xs uppercase tracking-[0.2em] text-zinc-400 font-medium">
+                  {stat.label}
+                </div>
               </div>
-              <div className="mt-2 text-xs uppercase tracking-[0.2em] text-zinc-500 font-medium">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -73,7 +92,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
               Capabilities
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
@@ -84,7 +103,7 @@ export default function HomePage() {
             href="/services"
             className="inline-flex items-center gap-2 text-sm font-medium text-zinc-300 hover:text-white transition shrink-0"
           >
-            View all 10 services
+            View all 14 services
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
@@ -92,63 +111,13 @@ export default function HomePage() {
         <ServicesIndex />
       </section>
 
-      {/* HIGH-CONTRAST LIGHT EDITORIAL BAND — Innovative Aurora Background */}
+      {/* HIGH-CONTRAST LIGHT EDITORIAL BAND — Innovative Tricolor Aurora Background */}
       <PhilosophyAndProducts />
 
-      {/* EDITORIAL 2-COLUMN PORTFOLIO SHOWCASE */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
-              Selected Work
-            </span>
-            <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-              Live products &amp; AI builds.
-            </h2>
-          </div>
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/[0.06] transition shrink-0"
-          >
-            View Full Portfolio
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Reveal>
+      {/* DIGITAL INDIA · GLOBAL QUALITY BANNER */}
+      <BharatTechBanner />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {featuredProjects.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 0.05}>
-              <Link href={`/portfolio/${project.slug}`} className="group block space-y-4">
-                <div className="relative">
-                  <ProjectVisualCard
-                    slug={project.slug}
-                    title={project.title}
-                    category={project.category}
-                  />
-                  <span className="absolute bottom-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white text-zinc-950 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition shadow-lg">
-                    <ArrowUpRight className="h-5 w-5" />
-                  </span>
-                </div>
-                <div className="flex items-start justify-between gap-4 px-1">
-                  <div>
-                    <h3 className="font-display text-xl font-semibold text-white group-hover:text-indigo-300 transition">
-                      {project.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-zinc-400 line-clamp-1">
-                      {project.shortDescription}
-                    </p>
-                  </div>
-                  <span className="text-xs text-zinc-500 shrink-0 pt-1">
-                    {project.industry}
-                  </span>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <div className="divider-glow mx-auto w-full max-w-6xl" />
+      <TirangaSilkWave />
 
       {/* INTERACTIVE SCOPE EXPLORER */}
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
@@ -162,7 +131,7 @@ export default function HomePage() {
       {/* INDUSTRIES */}
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl space-y-3 mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
             Industries
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
@@ -177,7 +146,7 @@ export default function HomePage() {
       {/* PROCESS — CLEAN HORIZONTAL NUMBERED STRIP */}
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <Reveal className="max-w-2xl space-y-3 mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
             Process
           </span>
           <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
@@ -191,7 +160,7 @@ export default function HomePage() {
               key={step.num}
               className="border-r border-b border-white/10 p-6 space-y-3 hover:bg-white/[0.03] transition"
             >
-              <span className="font-mono text-xs text-indigo-400">
+              <span className="font-mono text-xs text-[#FF9933]">
                 {step.num}
               </span>
               <h3 className="font-display text-lg font-semibold text-white">
@@ -204,15 +173,15 @@ export default function HomePage() {
           ))}
           <Link
             href="/contact"
-            className="border-r border-b border-white/10 p-6 flex flex-col justify-between bg-gradient-to-br from-indigo-600/20 via-violet-600/15 to-transparent hover:from-indigo-600/30 hover:via-violet-600/25 transition group"
+            className="border-r border-b border-white/10 p-6 flex flex-col justify-between bg-gradient-to-br from-[#FF9933]/20 via-white/[0.04] to-[#138808]/20 hover:from-[#FF9933]/30 hover:to-[#138808]/30 transition group"
           >
-            <span className="font-mono text-xs text-cyan-300">08 · START</span>
+            <span className="font-mono text-xs text-[#FF9933]">08 · START</span>
             <div className="space-y-2 mt-4">
               <h3 className="font-display text-lg font-semibold text-white flex items-center justify-between">
                 Build Your Product
-                <ArrowUpRight className="h-5 w-5 text-cyan-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="h-5 w-5 text-[#22c55e] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </h3>
-              <p className="text-sm text-zinc-300 leading-relaxed">
+              <p className="text-sm text-zinc-200 leading-relaxed">
                 Book a free consultation &amp; project roadmap.
               </p>
             </div>
@@ -222,38 +191,8 @@ export default function HomePage() {
 
       <div className="divider-glow mx-auto w-full max-w-6xl" />
 
-      {/* TESTIMONIALS */}
-      <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <Reveal className="max-w-2xl space-y-3 mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
-            Client Stories
-          </span>
-          <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
-            Trusted by businesses &amp; founders.
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {siteConfig.testimonials.map((t, idx) => (
-            <Reveal key={t.author} delay={idx * 0.06}>
-              <SpotlightCard className="rounded-3xl p-8 h-full flex flex-col justify-between space-y-8">
-                <div className="space-y-4">
-                  <Quote className="h-6 w-6 text-indigo-400/70" />
-                  <p className="text-sm sm:text-base text-zinc-200 leading-relaxed">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="border-t border-white/10 pt-4">
-                  <div className="text-sm font-semibold text-white">
-                    {t.author}
-                  </div>
-                  <div className="text-xs text-zinc-400">{t.role}</div>
-                </div>
-              </SpotlightCard>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      {/* TESTIMONIALS + 25+ CLIENT RATINGS RUNNING FLOW */}
+      <ClientRatingsFlow />
 
       {/* FOUNDER */}
       <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -269,7 +208,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7 space-y-5">
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
                 Founder
               </span>
               <h2 className="font-display text-2xl sm:text-4xl font-semibold text-white leading-tight">
@@ -285,7 +224,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition"
                 >
-                  <ExternalLink className="h-4 w-4 text-indigo-400" />
+                  <ExternalLink className="h-4 w-4 text-[#FF9933]" />
                   LinkedIn
                 </a>
                 <a
@@ -316,7 +255,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8 space-y-20">
         <div className="glass-panel rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
               <Rocket className="h-3.5 w-3.5" />
               Careers &amp; Internships
             </span>
@@ -347,7 +286,7 @@ export default function HomePage() {
         <div>
           <div className="flex items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
                 Insights
               </span>
               <h2 className="font-display text-2xl sm:text-4xl font-semibold text-white mt-1">
@@ -367,7 +306,7 @@ export default function HomePage() {
               <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full">
                 <SpotlightCard className="rounded-2xl p-6 h-full flex flex-col justify-between space-y-4">
                   <div className="space-y-2.5">
-                    <span className="text-xs font-medium text-indigo-400">
+                    <span className="text-xs font-medium text-[#FF9933]">
                       {post.category}
                     </span>
                     <h3 className="font-display text-lg font-semibold text-white line-clamp-2">
@@ -392,7 +331,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section className="mx-auto w-full max-w-4xl px-4 py-24 sm:px-6 lg:px-8">
         <Reveal className="text-center space-y-3 mb-12">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
             FAQ
           </span>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-white">
@@ -408,7 +347,7 @@ export default function HomePage() {
       <section className="mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF9933]">
               Get In Touch
             </span>
             <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
@@ -420,11 +359,11 @@ export default function HomePage() {
             </p>
             <div className="space-y-4 pt-2 text-sm text-zinc-300">
               <div className="flex items-start gap-3">
-                <MapPin className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+                <MapPin className="h-5 w-5 text-[#FF9933] shrink-0 mt-0.5" />
                 <span>{siteConfig.location}</span>
               </div>
               <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+                <Phone className="h-5 w-5 text-[#FF9933] shrink-0 mt-0.5" />
                 <div className="flex flex-col">
                   {siteConfig.phones.map((p) => (
                     <a
@@ -438,7 +377,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-indigo-400 shrink-0 mt-0.5" />
+                <Mail className="h-5 w-5 text-[#FF9933] shrink-0 mt-0.5" />
                 <div className="flex flex-col">
                   {siteConfig.emails.map((e) => (
                     <a

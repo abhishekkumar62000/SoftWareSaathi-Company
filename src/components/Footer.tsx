@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { Logo } from "./Logo";
+import { AshokaChakra } from "./AshokaChakra";
 import { siteConfig } from "@/data/site";
 import { servicesData } from "@/data/services";
 
@@ -16,7 +17,7 @@ export function Footer() {
   return (
     <footer className="bg-[#03050d] text-slate-300 relative">
       <div className="tricolor-bar-soft" aria-hidden="true" />
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-16 pb-28 sm:pb-24 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
@@ -85,6 +86,11 @@ export function Footer() {
               <li>
                 <Link href="/clients" className="text-slate-400 hover:text-white transition">
                   Clients
+                </Link>
+              </li>
+              <li>
+                <Link href="/projects" className="text-slate-400 hover:text-white transition">
+                  Projects (500+ Builds)
                 </Link>
               </li>
               <li>
@@ -190,16 +196,46 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Oversized Editorial Watermark — fluidly scaled to never clip */}
-        <div
-          aria-hidden="true"
-          className="mt-10 select-none overflow-hidden text-center pointer-events-none"
-        >
-          <div className="font-display font-bold uppercase tracking-[-0.03em] text-[clamp(1.9rem,8.4vw,7.4rem)] leading-none text-white/[0.06] whitespace-nowrap">
-            Software Saathi
+        {/* Signature Glowing Tricolor Finale Wordmark */}
+        <div className="relative mt-12 pt-10 overflow-hidden text-center select-none">
+          {/* Ambient Tricolor Glow Halos Behind Wordmark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 left-[8%] h-40 w-80 rounded-full bg-[#FF9933]/22 blur-[90px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 left-1/2 -translate-x-1/2 h-36 w-80 rounded-full bg-blue-500/18 blur-[95px]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-10 right-[8%] h-40 w-80 rounded-full bg-[#22c55e]/22 blur-[90px]"
+          />
+
+          {/* Subtle Top Emblem Line */}
+          <div className="relative z-10 inline-flex items-center gap-3 text-[10px] sm:text-xs font-mono uppercase tracking-[0.26em] text-zinc-400 mb-3">
+            <span className="h-px w-8 sm:w-14 bg-gradient-to-r from-transparent to-[#FF9933]" />
+            <AshokaChakra className="h-4 w-4 text-blue-400" />
+            <span>Made in India · Built for the World</span>
+            <span className="h-px w-8 sm:w-14 bg-gradient-to-l from-transparent to-[#22c55e]" />
+          </div>
+
+          {/* Giant Shimmering Tricolor Display Wordmark */}
+          <div className="group relative z-10 cursor-default">
+            <div className="font-display font-bold uppercase tracking-[-0.03em] text-[clamp(2rem,8.5vw,7.6rem)] leading-[0.95] text-gradient-accent opacity-80 group-hover:opacity-100 transition-opacity duration-500 whitespace-nowrap drop-shadow-[0_0_32px_rgba(255,153,51,0.18)]">
+              Software Saathi
+            </div>
+            {/* Soft horizon fade on bottom edge */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#03050d] via-[#03050d]/55 to-transparent"
+            />
           </div>
         </div>
       </div>
+
+      {/* Crisp Razor-Thin Tricolor Bottom Anchor */}
+      <div className="tricolor-bar" aria-hidden="true" />
     </footer>
   );
 }

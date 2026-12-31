@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import {
+  ArrowRight,
   ArrowUpRight,
   CheckCircle2,
   ExternalLink,
@@ -62,83 +64,97 @@ export function ClientsShowcase() {
 
       {/* Clients Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
-        {filtered.map((client) => (
-          <SpotlightCard
-            key={client.id}
-            className={`group rounded-[2rem] border ${client.border} bg-gradient-to-br ${client.gradient} p-7 sm:p-9 flex flex-col justify-between h-full space-y-6`}
-          >
-            <div className="space-y-5">
-              {/* Header Badges */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span
-                  className={`inline-flex items-center gap-1.5 rounded-full ${client.badgeBg} border ${client.border} px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${client.accent}`}
-                >
-                  <Sparkles className="h-3 w-3" />
-                  {client.shortTag}
-                </span>
-                {client.badge && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/12 px-3 py-1 text-[11px] font-medium text-zinc-200">
-                    {client.badge === "Happy Client" && (
-                      <Heart className="h-3 w-3 text-rose-400 fill-rose-400" />
-                    )}
-                    {client.badge}
-                  </span>
-                )}
-              </div>
-
-              {/* Client Title & Tagline */}
-              <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
-                  {client.name}
-                </h2>
-                <p className={`mt-1.5 text-sm font-medium ${client.accent}`}>
-                  {client.tagline}
-                </p>
-              </div>
-
-              {/* Description */}
-              <p className="text-sm text-zinc-300 leading-relaxed">
-                {client.description}
-              </p>
-
-              {/* Deliverables Chips */}
-              <div className="space-y-2.5 pt-1">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                  What We Delivered
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {client.servicesDelivered.map((srv) => (
-                    <span
-                      key={srv}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/35 px-3 py-1.5 text-xs text-zinc-200"
-                    >
-                      <CheckCircle2 className={`h-3.5 w-3.5 ${client.accent}`} />
-                      {srv}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Footer Link Bar */}
-            <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400">
-                <Globe className="h-3.5 w-3.5" />
-                <span>{client.displayUrl}</span>
-              </div>
-
-              <a
-                href={client.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-shimmer inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold"
+        {filtered.map((client) => {
+          const isExternal = client.url.startsWith("http");
+          return (
+            <div id={client.id} key={client.id} className="scroll-mt-24 h-full">
+              <SpotlightCard
+                className={`group rounded-[2rem] border ${client.border} bg-gradient-to-br ${client.gradient} p-7 sm:p-9 flex flex-col justify-between h-full space-y-6`}
               >
-                Visit Live Site
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+                <div className="space-y-5">
+                  {/* Header Badges */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex items-center gap-1.5 rounded-full ${client.badgeBg} border ${client.border} px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${client.accent}`}
+                    >
+                      <Sparkles className="h-3 w-3" />
+                      {client.shortTag}
+                    </span>
+                    {client.badge && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-white/[0.06] border border-white/12 px-3 py-1 text-[11px] font-medium text-zinc-200">
+                        {client.badge === "Happy Client" && (
+                          <Heart className="h-3 w-3 text-rose-400 fill-rose-400" />
+                        )}
+                        {client.badge}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Client Title & Tagline */}
+                  <div>
+                    <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                      {client.name}
+                    </h2>
+                    <p className={`mt-1.5 text-sm font-medium ${client.accent}`}>
+                      {client.tagline}
+                    </p>
+                  </div>
+
+                  {/* Description */}
+                  <p className="text-sm text-zinc-300 leading-relaxed">
+                    {client.description}
+                  </p>
+
+                  {/* Deliverables Chips */}
+                  <div className="space-y-2.5 pt-1">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+                      What We Delivered
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {client.servicesDelivered.map((srv) => (
+                        <span
+                          key={srv}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-black/35 px-3 py-1.5 text-xs text-zinc-200"
+                        >
+                          <CheckCircle2 className={`h-3.5 w-3.5 ${client.accent}`} />
+                          {srv}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Footer Link Bar */}
+                <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400">
+                    <Globe className="h-3.5 w-3.5" />
+                    <span>{client.displayUrl}</span>
+                  </div>
+
+                  {isExternal ? (
+                    <a
+                      href={client.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-shimmer inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold"
+                    >
+                      Visit Live Site
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={client.url}
+                      className="btn-shimmer inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-bold"
+                    >
+                      Build Similar Solution
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  )}
+                </div>
+              </SpotlightCard>
             </div>
-          </SpotlightCard>
-        ))}
+          );
+        })}
       </div>
 
       {/* Extra GitHub Engineering Note */}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { clientImpactStats } from "@/data/clients";
 import { ClientsShowcase } from "@/components/ClientsShowcase";
+import { ClientRatingsFlow } from "@/components/ClientRatingsFlow";
 
 export const metadata: Metadata = {
   title: "Clients & Live Projects",
@@ -61,12 +62,19 @@ export default function ClientsPage() {
       </section>
 
       {/* Interactive Clients Showcase */}
-      <section className="mx-auto w-full max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">
+      <section className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
         <ClientsShowcase />
       </section>
 
+      <div className="divider-glow mx-auto w-full max-w-6xl" />
+
+      {/* 25+ Client Ratings Running Flow */}
+      <ClientRatingsFlow />
+
+      <div className="divider-glow mx-auto w-full max-w-6xl" />
+
       {/* Closing CTA */}
-      <section className="mx-auto w-full max-w-5xl px-4 pb-24 sm:px-6 lg:px-8 text-center space-y-6">
+      <section className="mx-auto w-full max-w-5xl px-4 py-20 sm:px-6 lg:px-8 text-center space-y-6">
         <h2 className="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-white">
           Ready to become our next{" "}
           <span className="text-gradient-accent">success story?</span>

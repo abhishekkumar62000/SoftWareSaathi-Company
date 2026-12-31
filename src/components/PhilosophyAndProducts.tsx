@@ -121,11 +121,12 @@ const runningVentures = [
 export function PhilosophyAndProducts() {
   return (
     <section className="relative w-full overflow-hidden bg-[#f6f7fb] text-slate-950 py-24 sm:py-32">
-      {/* Innovative Pastel Aurora Mesh + Architectural Dot Grid Background */}
+      {/* Innovative Indian Tricolor Pastel Aurora Mesh + Architectural Dot Grid */}
+      <div className="tricolor-bar absolute top-0 inset-x-0 z-20" aria-hidden="true" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -top-32 -left-24 h-[460px] w-[560px] rounded-full bg-indigo-300/30 blur-[120px]" />
-        <div className="absolute top-1/3 -right-24 h-[480px] w-[580px] rounded-full bg-cyan-200/35 blur-[130px]" />
-        <div className="absolute -bottom-32 left-1/3 h-[420px] w-[620px] rounded-full bg-violet-200/30 blur-[120px]" />
+        <div className="absolute -top-32 -left-24 h-[480px] w-[580px] rounded-full bg-[#FF9933]/22 blur-[120px]" />
+        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 h-[420px] w-[520px] rounded-full bg-blue-300/20 blur-[130px]" />
+        <div className="absolute -bottom-32 -right-24 h-[480px] w-[580px] rounded-full bg-[#22c55e]/24 blur-[125px]" />
         <div className="absolute inset-0 bg-[radial-gradient(#94a3b8_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.22]" />
       </div>
 
@@ -140,7 +141,7 @@ export function PhilosophyAndProducts() {
               </div>
               <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-semibold tracking-[-0.035em] leading-[1.07] text-slate-950">
                 We don&apos;t just build websites or apps. We build{" "}
-                <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#ea580c] via-blue-700 to-[#15803d] bg-clip-text text-transparent">
                   complete digital solutions
                 </span>{" "}
                 that help businesses grow.

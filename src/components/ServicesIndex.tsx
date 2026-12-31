@@ -25,13 +25,15 @@ export function ServicesIndex() {
               onMouseEnter={() => setActiveSlug(service.slug)}
               onClick={() => setActiveSlug(service.slug)}
               className={`group w-full flex items-center justify-between gap-4 border-b border-white/10 py-5 text-left transition-all ${
-                isActive ? "pl-3" : "hover:pl-2"
+                isActive
+                  ? "pl-3 border-b-[#FF9933]/50 bg-gradient-to-r from-[#FF9933]/[0.06] via-transparent to-transparent"
+                  : "hover:pl-2"
               }`}
             >
               <div className="flex items-center gap-5 min-w-0">
                 <span
                   className={`font-mono text-xs transition-colors ${
-                    isActive ? "text-indigo-400" : "text-zinc-600"
+                    isActive ? "text-[#FF9933] font-bold" : "text-zinc-600"
                   }`}
                 >
                   {String(idx + 1).padStart(2, "0")}
@@ -48,14 +50,14 @@ export function ServicesIndex() {
               </div>
               <div className="flex items-center gap-3 shrink-0">
                 {service.featured && (
-                  <span className="hidden sm:inline-block rounded-full border border-indigo-400/30 bg-indigo-500/10 px-2.5 py-0.5 text-[10px] font-medium text-indigo-300">
+                  <span className="hidden sm:inline-block rounded-full border border-[#FF9933]/35 bg-[#FF9933]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#FFB35C]">
                     Core
                   </span>
                 )}
                 <ArrowUpRight
                   className={`h-5 w-5 transition-all ${
                     isActive
-                      ? "text-white translate-x-0.5 -translate-y-0.5"
+                      ? "text-[#22c55e] translate-x-0.5 -translate-y-0.5"
                       : "text-zinc-600 group-hover:text-zinc-300"
                   }`}
                 />
@@ -74,9 +76,10 @@ export function ServicesIndex() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.22 }}
-            className="glass-panel rounded-3xl p-7 sm:p-8 space-y-6 border border-white/12"
+            className="glass-panel rounded-3xl p-7 sm:p-8 space-y-6 border border-[#FF9933]/25 relative overflow-hidden"
           >
-            <div className="h-12 w-12 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+            <div className="tricolor-bar-soft absolute top-0 inset-x-0" aria-hidden="true" />
+            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#FF9933]/20 via-white/10 to-[#138808]/20 border border-white/15 flex items-center justify-center text-[#FFB35C]">
               <ServiceIcon name={activeService.iconName} className="h-6 w-6" />
             </div>
 
@@ -84,13 +87,13 @@ export function ServicesIndex() {
               <h3 className="font-display text-2xl font-semibold text-white">
                 {activeService.title}
               </h3>
-              <p className="text-sm text-zinc-400 leading-relaxed">
+              <p className="text-sm text-zinc-300 leading-relaxed">
                 {activeService.description}
               </p>
             </div>
 
             <div className="space-y-2 pt-1">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#FF9933]">
                 Capabilities
               </div>
               <div className="grid grid-cols-1 gap-2">
@@ -99,7 +102,7 @@ export function ServicesIndex() {
                     key={cap}
                     className="flex items-center gap-2.5 text-sm text-zinc-200"
                   >
-                    <CheckCircle2 className="h-4 w-4 text-cyan-400 shrink-0" />
+                    <CheckCircle2 className="h-4 w-4 text-[#22c55e] shrink-0" />
                     <span>{cap}</span>
                   </div>
                 ))}
@@ -109,14 +112,14 @@ export function ServicesIndex() {
             <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
               <Link
                 href={`/services/${activeService.slug}`}
-                className="btn-shimmer inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold"
+                className="btn-shimmer inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold"
               >
                 Explore Service
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href={`/contact?service=${encodeURIComponent(activeService.title)}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.06] transition"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] transition"
               >
                 Get a Quote
               </Link>
